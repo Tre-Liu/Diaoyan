@@ -30,22 +30,83 @@ export async function analyzePrograms(keyword: string, programs: any[], ourProgr
     请按以下JSON格式返回分析结果，确保包含深度对比：
     {
       "summary": "对这些人培方案的整体建设内容进行总结分析（约200字）",
-      "modules": [
-        { "title": "培养目标", "content": "总结这些方案的共同培养目标要求" },
-        { "title": "核心课程", "content": "总结这些方案中出现频率最高的核心课程体系" },
-        { "title": "实践环节", "content": "总结实训、实习等实践教学环节的要求" }
+      "structuredComparison": [
+        {
+          "title": "专业基本信息",
+          "fields": [
+            { "label": "专业名称", "ourValue": "...", "targetValue": "..." },
+            { "label": "专业代码", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "招生面向",
+          "fields": [
+            { "label": "最低学历", "ourValue": "...", "targetValue": "..." },
+            { "label": "最高学历", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "修业年限",
+          "fields": [
+            { "label": "基本年限", "ourValue": "...", "targetValue": "..." },
+            { "label": "最短年限", "ourValue": "...", "targetValue": "..." },
+            { "label": "最长年限", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "入学学历要求",
+          "fields": [
+            { "label": "入学学历要求", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "职业面向概览",
+          "fields": [
+            { "label": "专业名称", "ourValue": "...", "targetValue": "..." },
+            { "label": "所属专业大类（代码）", "ourValue": "...", "targetValue": "..." },
+            { "label": "所属专业类（代码）", "ourValue": "...", "targetValue": "..." },
+            { "label": "对应行业（代码）", "ourValue": "...", "targetValue": "..." },
+            { "label": "主要职业类别（代码）", "ourValue": "...", "targetValue": "..." },
+            { "label": "主要岗位群或技术领域举例", "ourValue": "...", "targetValue": "..." },
+            { "label": "职业技能等级证书或资格证书举例", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "岗位典型工作任务",
+          "fields": [
+            { "label": "岗位名称", "ourValue": "...", "targetValue": "..." },
+            { "label": "典型工作任务", "ourValue": "...", "targetValue": "..." },
+            { "label": "职业能力要求", "ourValue": "...", "targetValue": "..." },
+            { "label": "对应课程", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "主要证书",
+          "fields": [
+            { "label": "证书名称", "ourValue": "...", "targetValue": "..." },
+            { "label": "证书性质", "ourValue": "...", "targetValue": "..." },
+            { "label": "证书等级", "ourValue": "...", "targetValue": "..." },
+            { "label": "发证部门", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "培养目标",
+          "fields": [
+            { "label": "知识目标", "ourValue": "...", "targetValue": "..." },
+            { "label": "能力目标", "ourValue": "...", "targetValue": "..." },
+            { "label": "素养目标", "ourValue": "...", "targetValue": "..." }
+          ]
+        },
+        {
+          "title": "培养规格",
+          "fields": [
+            { "label": "培养规格", "ourValue": "...", "targetValue": "..." }
+          ]
+        }
       ],
-      "industrySupport": "分析这些人培方案是如何支撑当地及国家相关产业发展的",
-      "positionSupport": "分析这些人培方案对应的主要岗位群及其技能要求支撑关系",
-      "comparison": {
-        "courseDifferences": [
-          { "course": "课程名称", "difference": "与我校课程设置的差异点", "ideologyPoint": "该课程与思政的结合点（如大国工匠精神、科技报国等）" }
-        ],
-        "objectiveSpecsDiff": "详细对比我校与检索方案在培养目标（定位）与培养规格（具体要求）上的核心区别",
-        "expertInsights": [
-          { "point": "专业建设老师关注点", "analysis": "针对该关注点的深度分析与改进建议" }
-        ]
-      }
+      "expertInsights": [
+        { "point": "专业建设改进建议", "analysis": "针对对比结果的深度改进建议" }
+      ]
     }
   `;
 

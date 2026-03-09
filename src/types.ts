@@ -13,24 +13,22 @@ export interface Program {
   pdfUrl?: string;
 }
 
+export interface ComparisonField {
+  label: string;
+  ourValue: string;
+  targetValue: string;
+}
+
+export interface ComparisonSection {
+  title: string;
+  fields: ComparisonField[];
+}
+
 export interface ResearchAnalysis {
   summary: string;
-  modules: {
-    title: string;
-    content: string;
+  structuredComparison: ComparisonSection[];
+  expertInsights: {
+    point: string;
+    analysis: string;
   }[];
-  industrySupport: string;
-  positionSupport: string;
-  comparison?: {
-    courseDifferences: {
-      course: string;
-      difference: string;
-      ideologyPoint: string;
-    }[];
-    objectiveSpecsDiff: string;
-    expertInsights: {
-      point: string;
-      analysis: string;
-    }[];
-  };
 }

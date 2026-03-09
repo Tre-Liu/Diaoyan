@@ -333,7 +333,7 @@ function ProgramDetailView({
                   <p className="text-slate-500 text-sm mt-1">正在分析课程差异、思政结合点及专家建议...</p>
                 </div>
               </motion.div>
-            ) : analysis?.comparison ? (
+            ) : analysis?.structuredComparison ? (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -360,62 +360,65 @@ function ProgramDetailView({
                     </div>
                   </div>
 
-                  {/* Course Comparison Table */}
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-bold text-blue-400 flex items-center gap-2 uppercase tracking-wider">
-                      <BookOpen size={16} />
-                      课程设置与思政结合点
+                  {/* Summary Section */}
+                  <div className="p-6 bg-white/5 border border-white/10 rounded-2xl">
+                    <h4 className="text-xs font-bold text-blue-400 mb-3 uppercase tracking-widest flex items-center gap-2">
+                      <Sparkles size={14} />
+                      比对综述
                     </h4>
-                    <div className="grid grid-cols-1 gap-3">
-                      {analysis.comparison.courseDifferences.map((item, idx) => (
-                        <div key={idx} className="group p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all">
-                          <div className="flex flex-col gap-4">
-                            <div className="flex-1">
-                              <div className="text-white font-bold mb-1">{item.course}</div>
-                              <div className="text-slate-400 text-xs leading-relaxed">{item.difference}</div>
-                            </div>
-                            <div className="h-px bg-white/10" />
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold mb-1">
-                                <ShieldCheck size={14} />
-                                思政结合点
-                              </div>
-                              <div className="text-slate-300 text-xs italic">“{item.ideologyPoint}”</div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <p className="text-slate-300 text-sm leading-relaxed">
+                      {analysis.summary}
+                    </p>
                   </div>
 
-                  {/* Objectives & Specs */}
-                  <div className="space-y-8">
-                    <div className="space-y-4">
-                      <h4 className="text-sm font-bold text-indigo-400 flex items-center gap-2 uppercase tracking-wider">
-                        <Target size={16} />
-                        培养目标与规格差异
-                      </h4>
-                      <div className="p-5 bg-indigo-500/5 border border-indigo-500/20 rounded-2xl text-slate-300 text-sm leading-relaxed">
-                        <ReactMarkdown>{analysis.comparison.objectiveSpecsDiff}</ReactMarkdown>
+                  {/* Structured Comparison Sections */}
+                  <div className="space-y-12">
+                    {analysis.structuredComparison.map((section, sIdx) => (
+                      <div key={sIdx} className="space-y-4">
+                        <h4 className="text-sm font-bold text-indigo-400 flex items-center gap-2 uppercase tracking-wider">
+                          <div className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                          {section.title}
+                        </h4>
+                        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                          <table className="w-full text-left text-[11px]">
+                            <thead>
+                              <tr className="border-b border-white/10 bg-white/10">
+                                <th className="p-3 text-slate-400 font-bold w-[20%]">比对维度</th>
+                                <th className="p-3 text-blue-400 font-bold w-[40%] border-l border-white/5">我校方案</th>
+                                <th className="p-3 text-indigo-400 font-bold w-[40%] border-l border-white/5">对比方案</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-white/5">
+                              {section.fields.map((field, fIdx) => (
+                                <tr key={fIdx} className="hover:bg-white/5 transition-colors">
+                                  <td className="p-3 text-slate-300 font-medium bg-white/[0.02]">{field.label}</td>
+                                  <td className="p-3 text-slate-400 leading-relaxed border-l border-white/5">{field.ourValue}</td>
+                                  <td className="p-3 text-slate-400 leading-relaxed border-l border-white/5">{field.targetValue}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
-                    </div>
+                    ))}
+                  </div>
 
-                    <div className="space-y-4">
-                      <h4 className="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
-                        <Lightbulb size={16} />
-                        专家建议 (关注点)
-                      </h4>
-                      <div className="space-y-3">
-                        {analysis.comparison.expertInsights.map((insight, idx) => (
-                          <div key={idx} className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-2xl">
-                            <div className="text-amber-400 text-xs font-bold mb-1 flex items-center gap-2">
-                              <Zap size={12} />
-                              {insight.point}
-                            </div>
-                            <div className="text-slate-300 text-xs leading-relaxed">{insight.analysis}</div>
+                  {/* Expert Insights */}
+                  <div className="space-y-4 pt-4 border-t border-white/10">
+                    <h4 className="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+                      <Lightbulb size={16} />
+                      专家改进建议
+                    </h4>
+                    <div className="space-y-3">
+                      {analysis.expertInsights.map((insight, idx) => (
+                        <div key={idx} className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-2xl">
+                          <div className="text-amber-400 text-xs font-bold mb-1 flex items-center gap-2">
+                            <Zap size={12} />
+                            {insight.point}
                           </div>
-                        ))}
-                      </div>
+                          <div className="text-slate-300 text-xs leading-relaxed">{insight.analysis}</div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
