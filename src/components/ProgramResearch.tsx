@@ -13,11 +13,36 @@ const MOCK_PROGRAMS: Program[] = [
     affiliatedSchool: '机电工程学院',
     year: '2024', 
     major: '机械制造及自动化', 
+    majorCode: '460101',
     tags: ['双高计划', '国家示范'],
+    duration: { standard: 3, min: 3, max: 5 },
+    enrollment: '普通高中毕业生/中职毕业生',
     description: '本方案紧扣智能制造产业升级需求，重点培养具备数字化设计、精密加工及工业机器人应用能力的高素质技术技能人才。',
-    objectives: '面向通用设备制造业、专用设备制造业，培养从事机械加工工艺编制、数控编程、数字化设计、智能生产线运维等工作的高层次人才。',
-    coreCourses: ['数字化设计与制造', '精密加工技术', '工业机器人集成应用', '智能制造单元控制'],
-    practicalLinks: '包含基础实训、专业实训、企业顶岗实习及毕业设计，总学时占比不低于50%。',
+    objectives: {
+      knowledge: ['掌握机械制图与CAD技术', '熟悉数控加工工艺与编程', '了解工业机器人系统集成'],
+      ability: ['具备数字化设计与制造能力', '能够进行精密加工操作', '具备智能生产线运维能力'],
+      quality: ['具有良好的职业道德', '具备团队协作精神', '具有持续学习的意识']
+    },
+    careerOrientation: {
+      jobGroup: ['机械加工工艺员', '数控编程技术员', '数字化设计工程师'],
+      typicalTasks: [
+        { task: '零件数字化建模', ability: 'CAD建模能力', course: '数字化设计' },
+        { task: '数控程序编制', ability: 'CAM编程能力', course: '数控加工技术' }
+      ],
+      certificates: [
+        { name: '数控车铣加工职业技能等级证书', type: '1+X', level: '中级', issuer: '教育部' }
+      ]
+    },
+    curriculum: {
+      generalCourses: ['高等数学', '大学英语', '思想政治'],
+      coreCourses: ['数字化设计与制造', '精密加工技术', '工业机器人集成应用', '智能制造单元控制'],
+      electiveCourses: ['增材制造技术', '逆向工程']
+    },
+    practicalLinks: {
+      trainingProjects: ['金工实习', '数控综合实训'],
+      internship: '第六学期进行为期6个月的顶岗实习',
+      graduationProject: '结合企业实际课题完成毕业设计'
+    },
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
   },
   { 
@@ -27,41 +52,27 @@ const MOCK_PROGRAMS: Program[] = [
     affiliatedSchool: '机械工程学院',
     year: '2023', 
     major: '机械制造及自动化', 
+    majorCode: '460101',
     tags: ['智能制造', '产教融合'],
+    duration: { standard: 3, min: 3, max: 5 },
     description: '通过与行业领先企业深度合作，构建“岗课赛证”融通的课程体系，强化学生工程实践能力。',
-    objectives: '培养具有良好职业素养，掌握机械制图、数控加工、自动化控制等核心技能的复合型技术人才。',
-    coreCourses: ['数控加工工艺与编程', 'PLC控制技术', '机械设计基础', '传感器与检测技术'],
-    practicalLinks: '校内生产性实训基地实训 12 周，校外企业实习 6 个月。',
+    objectives: {
+      knowledge: ['掌握机械基础理论', '熟悉自动化控制技术'],
+      ability: ['具备数控加工操作能力', '具备PLC编程能力'],
+      quality: ['严谨的工作态度', '工程素养']
+    },
+    curriculum: {
+      generalCourses: ['基础英语', '体育'],
+      coreCourses: ['数控加工工艺与编程', 'PLC控制技术', '机械设计基础', '传感器与检测技术'],
+      electiveCourses: ['液压与气动']
+    },
+    practicalLinks: {
+      trainingProjects: ['PLC综合实训'],
+      internship: '校外企业实习 6 个月',
+      graduationProject: '毕业论文撰写'
+    },
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
-  },
-  { 
-    id: '3', 
-    title: '2024级数控技术专业人才培养方案', 
-    school: '长沙职业技术学院', 
-    affiliatedSchool: '智能制造学院',
-    year: '2024', 
-    major: '数控技术', 
-    tags: ['校级精品'],
-    description: '针对区域经济发展需求，侧重于数控机床操作、维护及多轴加工技术的应用。',
-    objectives: '培养从事数控加工工艺实施、数控机床操作、数控设备维护及生产管理的高素质人才。',
-    coreCourses: ['多轴加工技术', '数控机床故障诊断', 'CAD/CAM应用', '金属切削原理'],
-    practicalLinks: '实施“学徒制”培养模式，校企双导师指导，强化岗位实操。',
-    pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
-  },
-  { 
-    id: '4', 
-    title: '机械设计与制造人才培养方案', 
-    school: '南京工业职业技术大学', 
-    affiliatedSchool: '机械工程学院',
-    year: '2024', 
-    major: '机械设计与制造', 
-    tags: ['本科层次'],
-    description: '作为职业本科试点，本方案强调理论基础与工程实践的深度融合，培养卓越工程师。',
-    objectives: '培养具备机械产品设计、制造工艺规划、生产系统集成及技术管理能力的本科层次技术人才。',
-    coreCourses: ['机械原理', '材料力学', '先进制造技术', '工程热力学'],
-    practicalLinks: '包含一整年的工程实践项目，涵盖产品从设计到制造的全生命周期。',
-    pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
-  },
+  }
 ];
 
 const OUR_SCHOOL_PROGRAMS: Program[] = [
@@ -72,8 +83,14 @@ const OUR_SCHOOL_PROGRAMS: Program[] = [
     affiliatedSchool: '智能制造学院',
     year: '2023',
     major: '机械制造及自动化',
+    majorCode: '460101',
     tags: ['校级重点'],
-    coreCourses: ['机械制图', '数控加工', 'PLC控制', 'CAD/CAM']
+    isBaseline: true,
+    curriculum: {
+      generalCourses: ['思政', '英语'],
+      coreCourses: ['机械制图', '数控加工', 'PLC控制', 'CAD/CAM'],
+      electiveCourses: []
+    }
   },
   {
     id: 'our-2',
@@ -82,17 +99,25 @@ const OUR_SCHOOL_PROGRAMS: Program[] = [
     affiliatedSchool: '智能制造学院',
     year: '2024',
     major: '工业机器人技术',
+    majorCode: '460305',
     tags: ['新专业'],
-    coreCourses: ['机器人编程', '自动控制原理', '机器视觉', '系统集成']
+    isBaseline: true,
+    curriculum: {
+      generalCourses: ['思政', '数学'],
+      coreCourses: ['机器人编程', '自动控制原理', '机器视觉', '系统集成'],
+      electiveCourses: []
+    }
   }
 ];
 
 function ProgramSelectionModal({ 
   onSelect, 
-  onClose 
+  onClose,
+  targetMajor
 }: { 
   onSelect: (program: Program) => void; 
-  onClose: () => void 
+  onClose: () => void;
+  targetMajor?: string;
 }) {
   return (
     <motion.div
@@ -119,26 +144,42 @@ function ProgramSelectionModal({
           </button>
         </div>
         <div className="p-8 space-y-4 max-h-[60vh] overflow-y-auto">
-          {OUR_SCHOOL_PROGRAMS.map(program => (
-            <div 
-              key={program.id}
-              onClick={() => onSelect(program)}
-              className="p-5 border border-slate-200 rounded-2xl hover:border-blue-500 hover:bg-blue-50/30 transition-all cursor-pointer group"
-            >
-              <div className="flex justify-between items-center">
-                <div>
-                  <h4 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{program.title}</h4>
-                  <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
-                    <span className="px-2 py-0.5 bg-slate-100 rounded text-slate-600">{program.year}版</span>
-                    <span>{program.affiliatedSchool}</span>
+          {OUR_SCHOOL_PROGRAMS.map(program => {
+            const isRecommended = targetMajor && program.major.includes(targetMajor);
+            return (
+              <div 
+                key={program.id}
+                onClick={() => onSelect(program)}
+                className={`p-5 border rounded-2xl transition-all cursor-pointer group relative overflow-hidden ${
+                  isRecommended 
+                    ? 'border-blue-500 bg-blue-50/50' 
+                    : 'border-slate-200 hover:border-blue-500 hover:bg-blue-50/30'
+                }`}
+              >
+                {isRecommended && (
+                  <div className="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-bl-xl">
+                    智能推荐
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h4 className={`font-bold transition-colors ${isRecommended ? 'text-blue-700' : 'text-slate-900 group-hover:text-blue-600'}`}>
+                      {program.title}
+                    </h4>
+                    <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
+                      <span className="px-2 py-0.5 bg-white/80 rounded text-slate-600 border border-slate-100">{program.year}版</span>
+                      <span>{program.affiliatedSchool}</span>
+                    </div>
+                  </div>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                    isRecommended ? 'bg-blue-600 text-white' : 'bg-slate-50 text-slate-300 group-hover:bg-blue-600 group-hover:text-white'
+                  }`}>
+                    <ChevronRight size={20} />
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                  <ChevronRight size={20} />
-                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
     </motion.div>
@@ -158,6 +199,16 @@ function ProgramDetailView({
   isComparing: boolean;
   analysis: ResearchAnalysis | null;
 }) {
+  const [activeTab, setActiveTab] = useState('overview');
+
+  const tabs = [
+    { id: 'overview', label: '方案概况', icon: BookOpen },
+    { id: 'objectives', label: '培养目标', icon: Target },
+    { id: 'curriculum', label: '课程体系', icon: Cpu },
+    { id: 'practice', label: '实践环节', icon: Briefcase },
+    { id: 'career', label: '职业面向', icon: Zap },
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
@@ -221,87 +272,178 @@ function ProgramDetailView({
               人培方案结构化预览
             </h3>
           </div>
-          <div className="bg-white rounded-[32px] border border-slate-200 overflow-hidden h-[800px] shadow-sm overflow-y-auto custom-scrollbar-light p-8 space-y-10">
-            {/* Overview Section */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3 text-slate-900">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
-                  <BookOpen size={20} />
-                </div>
-                <h4 className="text-xl font-bold">方案概况</h4>
-              </div>
-              <div className="pl-13">
-                <p className="text-slate-600 leading-relaxed text-base">
-                  {program.description || '暂无详细描述'}
-                </p>
-              </div>
-            </section>
+          <div className="bg-white rounded-[32px] border border-slate-200 overflow-hidden h-[800px] shadow-sm flex flex-col">
+            {/* Tabs Navigation */}
+            <div className="flex border-b border-slate-100 px-4 pt-4">
+              {tabs.map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-3 text-sm font-bold transition-all border-b-2 flex items-center gap-2 ${
+                    activeTab === tab.id 
+                      ? 'text-blue-600 border-blue-600 bg-blue-50/50 rounded-t-xl' 
+                      : 'text-slate-400 border-transparent hover:text-slate-600'
+                  }`}
+                >
+                  <tab.icon size={16} />
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
-            {/* Objectives Section */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3 text-slate-900">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
-                  <Target size={20} />
-                </div>
-                <h4 className="text-xl font-bold">培养目标</h4>
-              </div>
-              <div className="pl-13">
-                <div className="p-6 bg-emerald-50/30 border border-emerald-100 rounded-2xl text-slate-700 leading-relaxed italic">
-                  “ {program.objectives || '暂无培养目标信息'} ”
-                </div>
-              </div>
-            </section>
-
-            {/* Core Courses Section */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3 text-slate-900">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
-                  <Cpu size={20} />
-                </div>
-                <h4 className="text-xl font-bold">核心课程体系</h4>
-              </div>
-              <div className="pl-13">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {program.coreCourses?.map((course, idx) => (
-                    <div key={idx} className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-100 rounded-xl group hover:bg-white hover:border-blue-200 hover:shadow-md transition-all">
-                      <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:text-blue-500 group-hover:border-blue-200 transition-colors">
-                        0{idx + 1}
+            <div className="flex-1 overflow-y-auto custom-scrollbar-light p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {activeTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="p-6 bg-blue-50 border border-blue-100 rounded-2xl">
+                        <h4 className="font-bold text-blue-900 mb-2">专业描述</h4>
+                        <p className="text-blue-800 leading-relaxed text-sm">
+                          {program.description || '暂无详细描述'}
+                        </p>
                       </div>
-                      <span className="font-bold text-slate-700 group-hover:text-slate-900">{course}</span>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                          <span className="text-[10px] text-slate-400 uppercase font-bold">专业代码</span>
+                          <p className="text-slate-900 font-bold">{program.majorCode || '未提供'}</p>
+                        </div>
+                        <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                          <span className="text-[10px] text-slate-400 uppercase font-bold">修业年限</span>
+                          <p className="text-slate-900 font-bold">{program.duration?.standard || 3}年</p>
+                        </div>
+                      </div>
+                      {program.enrollment && (
+                        <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                          <span className="text-[10px] text-slate-400 uppercase font-bold">招生面向</span>
+                          <p className="text-slate-900 font-bold">{program.enrollment}</p>
+                        </div>
+                      )}
                     </div>
-                  )) || <p className="text-slate-400">暂无课程信息</p>}
-                </div>
-              </div>
-            </section>
+                  )}
 
-            {/* Practical Links Section */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3 text-slate-900">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
-                  <Briefcase size={20} />
-                </div>
-                <h4 className="text-xl font-bold">实践环节</h4>
-              </div>
-              <div className="pl-13">
-                <div className="relative border-l-2 border-slate-100 pl-8 py-2 space-y-6">
-                  <div className="absolute top-0 left-[-9px] w-4 h-4 rounded-full bg-white border-2 border-orange-500" />
-                  <p className="text-slate-600 leading-relaxed">
-                    {program.practicalLinks || '暂无实践环节描述'}
-                  </p>
-                  <div className="absolute bottom-0 left-[-9px] w-4 h-4 rounded-full bg-white border-2 border-slate-200" />
-                </div>
-              </div>
-            </section>
+                  {activeTab === 'objectives' && (
+                    <div className="space-y-8">
+                      {['knowledge', 'ability', 'quality'].map((type) => {
+                        const labels: Record<string, string> = { knowledge: '知识目标', ability: '能力目标', quality: '素养目标' };
+                        const colors: Record<string, string> = { knowledge: 'blue', ability: 'emerald', quality: 'amber' };
+                        const items = (program.objectives as any)?.[type] || [];
+                        
+                        return (
+                          <div key={type} className="space-y-3">
+                            <h4 className={`text-sm font-bold text-${colors[type]}-600 flex items-center gap-2`}>
+                              <div className={`w-1.5 h-1.5 rounded-full bg-${colors[type]}-500`} />
+                              {labels[type]}
+                            </h4>
+                            <div className="space-y-2">
+                              {items.length > 0 ? items.map((item: string, idx: number) => (
+                                <div key={idx} className="flex gap-3 p-3 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700">
+                                  <span className="text-slate-300 font-mono">{idx + 1}.</span>
+                                  {item}
+                                </div>
+                              )) : <p className="text-slate-400 text-xs italic">暂无数据</p>}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {activeTab === 'curriculum' && (
+                    <div className="space-y-8">
+                      {['generalCourses', 'coreCourses', 'electiveCourses'].map((type) => {
+                        const labels: Record<string, string> = { generalCourses: '公共基础课', coreCourses: '专业核心课', electiveCourses: '专业拓展课' };
+                        const items = (program.curriculum as any)?.[type] || [];
+                        
+                        return (
+                          <div key={type} className="space-y-3">
+                            <h4 className="text-sm font-bold text-slate-900 flex items-center justify-between">
+                              {labels[type]}
+                              <span className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-500">{items.length}门</span>
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {items.length > 0 ? items.map((course: string, idx: number) => (
+                                <div key={idx} className="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-2">
+                                  <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                                  {course}
+                                </div>
+                              )) : <p className="text-slate-400 text-xs italic">暂无数据</p>}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {activeTab === 'practice' && (
+                    <div className="space-y-8">
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-bold text-slate-900">实训项目</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {program.practicalLinks?.trainingProjects?.map((p, idx) => (
+                            <span key={idx} className="px-3 py-1.5 bg-orange-50 text-orange-700 border border-orange-100 rounded-lg text-xs font-bold">
+                              {p}
+                            </span>
+                          )) || <p className="text-slate-400 text-xs italic">暂无数据</p>}
+                        </div>
+                      </div>
+                      <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 className="text-xs font-bold text-slate-400 uppercase mb-2">顶岗实习</h4>
+                        <p className="text-sm text-slate-700 leading-relaxed">{program.practicalLinks?.internship || '暂无安排'}</p>
+                      </div>
+                      <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 className="text-xs font-bold text-slate-400 uppercase mb-2">毕业设计</h4>
+                        <p className="text-sm text-slate-700 leading-relaxed">{program.practicalLinks?.graduationProject || '暂无要求'}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'career' && (
+                    <div className="space-y-8">
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-bold text-slate-900">岗位群</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {program.careerOrientation?.jobGroup?.map((j, idx) => (
+                            <span key={idx} className="px-3 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-lg text-xs font-bold">
+                              {j}
+                            </span>
+                          )) || <p className="text-slate-400 text-xs italic">暂无数据</p>}
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-bold text-slate-900">典型工作任务</h4>
+                        <div className="space-y-3">
+                          {program.careerOrientation?.typicalTasks?.map((t, idx) => (
+                            <div key={idx} className="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2">
+                              <div className="flex justify-between items-start">
+                                <span className="text-sm font-bold text-slate-900">{t.task}</span>
+                                <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-bold">{t.course}</span>
+                              </div>
+                              <p className="text-xs text-slate-500">能力要求：{t.ability}</p>
+                            </div>
+                          )) || <p className="text-slate-400 text-xs italic">暂无数据</p>}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
             {/* Download Prompt */}
-            <div className="pt-10 border-t border-slate-100 text-center">
-              <p className="text-slate-400 text-sm mb-4">如需查看完整原始文档排版，请点击右上方下载按钮</p>
+            <div className="p-6 border-t border-slate-100 text-center bg-slate-50/30">
+              <p className="text-slate-400 text-[10px] mb-2">如需查看完整原始文档排版，请点击右上方下载按钮</p>
               <a
                 href={program.pdfUrl}
                 download
-                className="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline"
+                className="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline text-xs"
               >
-                <Download size={16} />
+                <Download size={14} />
                 获取 PDF 原始文件
               </a>
             </div>
@@ -392,8 +534,16 @@ function ProgramDetailView({
                               {section.fields.map((field, fIdx) => (
                                 <tr key={fIdx} className="hover:bg-white/5 transition-colors">
                                   <td className="p-3 text-slate-300 font-medium bg-white/[0.02]">{field.label}</td>
-                                  <td className="p-3 text-slate-400 leading-relaxed border-l border-white/5">{field.ourValue}</td>
-                                  <td className="p-3 text-slate-400 leading-relaxed border-l border-white/5">{field.targetValue}</td>
+                                  <td className={`p-3 leading-relaxed border-l border-white/5 ${
+                                    field.status === 'better' ? 'text-emerald-400 bg-emerald-500/5' : 
+                                    field.status === 'worse' ? 'text-rose-400 bg-rose-500/5' : 
+                                    'text-slate-400'
+                                  }`}>
+                                    {field.ourValue}
+                                  </td>
+                                  <td className="p-3 text-slate-400 leading-relaxed border-l border-white/5">
+                                    {field.targetValue}
+                                  </td>
                                 </tr>
                               ))}
                             </tbody>
@@ -617,6 +767,7 @@ export default function ProgramResearch() {
           <ProgramSelectionModal
             onClose={() => setShowSelectionModal(false)}
             onSelect={(ourProgram) => handleCompare(selectedProgram, ourProgram)}
+            targetMajor={selectedProgram.major}
           />
         )}
       </AnimatePresence>

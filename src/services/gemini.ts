@@ -6,11 +6,11 @@ const genAI = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 export async function analyzePrograms(keyword: string, programs: any[], ourProgram?: any): Promise<ResearchAnalysis> {
   const model = "gemini-3-flash-preview";
   
+  const targetProgram = programs[0]; // Focusing on the first selected program for deep comparison
+
   const ourSchoolContext = ourProgram ? `
-    我校（长沙职业技术学院）当前方案：
-    - 名称：${ourProgram.title}
-    - 核心课程：${ourProgram.coreCourses?.join('、') || '未提供'}
-    - 培养目标：${ourProgram.objectives || '侧重于区域工程机械产业的数控操作与维护人才。'}
+    我校（长沙职业技术学院）方案数据：
+    ${JSON.stringify(ourProgram, null, 2)}
   ` : `
     我校（长沙职业技术学院）当前机械制造及自动化专业人培方案概况：
     - 核心课程：机械制图、数控加工、PLC控制、CAD/CAM。
@@ -18,94 +18,73 @@ export async function analyzePrograms(keyword: string, programs: any[], ourProgr
     - 培养规格：强调职业素养与基础技能，对数字化转型支撑尚在起步阶段。
   `;
 
+  const targetProgramContext = `
+    对比方案数据（${targetProgram.school}）：
+    ${JSON.stringify(targetProgram, null, 2)}
+  `;
+
   const prompt = `
-    作为职业教育专家，请针对关键词 "${keyword}" 以及以下检索到的人才培养方案列表进行深度总结分析，并与我校方案进行对比。
+    作为职业教育专家，请针对关键词 "${keyword}"，对我校方案与对比方案进行深度比对分析。
     
-    我校方案背景：
     ${ourSchoolContext}
     
-    检索到的方案列表:
-    ${programs.map(p => `- ${p.school} ${p.major} (${p.year}): ${p.description}`).join('\n')}
+    ${targetProgramContext}
     
-    请按以下JSON格式返回分析结果，确保包含深度对比：
+    请按以下JSON格式返回分析结果。
+    
+    关键要求：
+    1. 在 structuredComparison 的每个 field 中，必须包含 "status" 字段。
+    2. "status" 取值逻辑：
+       - "better": 我校方案在该维度更具优势、更先进或更符合产业趋势。
+       - "worse": 我校方案在该维度存在不足、滞后或需要改进。
+       - "equal": 两校方案在该维度基本持平。
+    3. 请务必根据提供的 JSON 数据进行真实比对，不要编造。如果某项数据缺失，请在 value 中注明“未提及”。
+    4. expertInsights 需针对比对出的不足点提出具体的、可操作的改进建议。
+
+    返回格式：
     {
-      "summary": "对这些人培方案的整体建设内容进行总结分析（约200字）",
+      "summary": "对两校方案的整体差异进行总结分析（约200字）",
       "structuredComparison": [
         {
           "title": "专业基本信息",
           "fields": [
-            { "label": "专业名称", "ourValue": "...", "targetValue": "..." },
-            { "label": "专业代码", "ourValue": "...", "targetValue": "..." }
+            { "label": "专业名称", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "专业代码", "ourValue": "...", "targetValue": "...", "status": "..." }
           ]
         },
         {
-          "title": "招生面向",
+          "title": "招生与修业",
           "fields": [
-            { "label": "最低学历", "ourValue": "...", "targetValue": "..." },
-            { "label": "最高学历", "ourValue": "...", "targetValue": "..." }
+            { "label": "招生对象", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "基本学制", "ourValue": "...", "targetValue": "...", "status": "..." }
           ]
         },
         {
-          "title": "修业年限",
+          "title": "职业面向",
           "fields": [
-            { "label": "基本年限", "ourValue": "...", "targetValue": "..." },
-            { "label": "最短年限", "ourValue": "...", "targetValue": "..." },
-            { "label": "最长年限", "ourValue": "...", "targetValue": "..." }
-          ]
-        },
-        {
-          "title": "入学学历要求",
-          "fields": [
-            { "label": "入学学历要求", "ourValue": "...", "targetValue": "..." }
-          ]
-        },
-        {
-          "title": "职业面向概览",
-          "fields": [
-            { "label": "专业名称", "ourValue": "...", "targetValue": "..." },
-            { "label": "所属专业大类（代码）", "ourValue": "...", "targetValue": "..." },
-            { "label": "所属专业类（代码）", "ourValue": "...", "targetValue": "..." },
-            { "label": "对应行业（代码）", "ourValue": "...", "targetValue": "..." },
-            { "label": "主要职业类别（代码）", "ourValue": "...", "targetValue": "..." },
-            { "label": "主要岗位群或技术领域举例", "ourValue": "...", "targetValue": "..." },
-            { "label": "职业技能等级证书或资格证书举例", "ourValue": "...", "targetValue": "..." }
-          ]
-        },
-        {
-          "title": "岗位典型工作任务",
-          "fields": [
-            { "label": "岗位名称", "ourValue": "...", "targetValue": "..." },
-            { "label": "典型工作任务", "ourValue": "...", "targetValue": "..." },
-            { "label": "职业能力要求", "ourValue": "...", "targetValue": "..." },
-            { "label": "对应课程", "ourValue": "...", "targetValue": "..." }
-          ]
-        },
-        {
-          "title": "主要证书",
-          "fields": [
-            { "label": "证书名称", "ourValue": "...", "targetValue": "..." },
-            { "label": "证书性质", "ourValue": "...", "targetValue": "..." },
-            { "label": "证书等级", "ourValue": "...", "targetValue": "..." },
-            { "label": "发证部门", "ourValue": "...", "targetValue": "..." }
+            { "label": "主要岗位群", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "典型工作任务", "ourValue": "...", "targetValue": "...", "status": "..." }
           ]
         },
         {
           "title": "培养目标",
           "fields": [
-            { "label": "知识目标", "ourValue": "...", "targetValue": "..." },
-            { "label": "能力目标", "ourValue": "...", "targetValue": "..." },
-            { "label": "素养目标", "ourValue": "...", "targetValue": "..." }
+            { "label": "知识目标", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "能力目标", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "素养目标", "ourValue": "...", "targetValue": "...", "status": "..." }
           ]
         },
         {
-          "title": "培养规格",
+          "title": "课程体系",
           "fields": [
-            { "label": "培养规格", "ourValue": "...", "targetValue": "..." }
+            { "label": "公共基础课", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "专业核心课", "ourValue": "...", "targetValue": "...", "status": "..." },
+            { "label": "专业拓展课", "ourValue": "...", "targetValue": "...", "status": "..." }
           ]
         }
       ],
       "expertInsights": [
-        { "point": "专业建设改进建议", "analysis": "针对对比结果的深度改进建议" }
+        { "point": "建议点名称", "analysis": "详细的分析与改进路径" }
       ]
     }
   `;
